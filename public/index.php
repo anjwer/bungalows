@@ -173,4 +173,77 @@ Flight::route('POST /devis', function () {
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
+Flight::route('POST /annuler/@id', function (string $id) {
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    $stmt = $db->prepare(
+        'SELECT id, arrivee, depart, statut, net, verse
+         FROM reservation
+         WHERE id = ?'
+    );
+    $stmt->execute([(int) $id]);
+    $resa = $stmt->fetch();
+
+    if ($resa === false) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation inconnue.'],
+        ]);
+        return;
+    }
+
+    if ($resa['statut'] === 'ANNULEE') {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation déjà annulée.'],
+        ]);
+        return;
+    }
+
+    if ($jour >= $resa['depart']) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Séjour terminé : annulation impossible.'],
+        ]);
+        return;
+    }
+
+    $hauteSaison = TarifNuits::coefficientSaison($resa['arrivee']) === 150;
+    $calc = Annulation::calculerAnnulation(
+        $resa['arrivee'],
+        $jour,
+        (int) $resa['net'],
+        (int) $resa['verse'],
+        $hauteSaison
+    );
+
+    $upd = $db->prepare(
+        'UPDATE reservation
+         SET statut = :statut,
+             annulee_le = :annulee_le,
+             penalite = :penalite,
+             remboursement = :remboursement
+         WHERE id = :id'
+    );
+    $upd->execute([
+        ':statut' => 'ANNULEE',
+        ':annulee_le' => $jour,
+        ':penalite' => $calc['penalite'],
+        ':remboursement' => $calc['remboursement'],
+        ':id' => (int) $id,
+    ]);
+
+    page([
+        'message' => ['type' => 'ok', 'texte' => 'Réservation annulée.'],
+        'resultat' => [
+            'erreurs' => [],
+            'detail' => [],
+            'reservable' => false,
+            'lignes' => [
+                ['Pénalité', number_format($calc['penalite'], 0, ',', ' ') . ' Ar'],
+                ['Remboursement', number_format($calc['remboursement'], 0, ',', ' ') . ' Ar'],
+                ['Reste dû', number_format($calc['reste_du'], 0, ',', ' ') . ' Ar'],
+            ],
+        ],
+    ]);
+});
+
 Flight::start();
