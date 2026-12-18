@@ -74,6 +74,26 @@ final class Remise
         return false;
     }
 
+    // R10 : choisir la remise à appliquer
+    public static function choisir(int $pctLongueDuree, int $pctFidelite, bool $hauteSaison): array
+    {
+        // R9 : la fidélité ne s'applique pas en haute saison
+        if ($hauteSaison) {
+            $pctFidelite = 0;
+        }
+
+        if ($pctLongueDuree === 0 && $pctFidelite === 0) {
+            return [0, 'aucune'];
+        }
+
+        // En cas d'égalité, la longue durée est retenue
+        if ($pctLongueDuree >= $pctFidelite) {
+            return [$pctLongueDuree, 'longue_duree'];
+        }
+
+        return [$pctFidelite, 'fidelite'];
+    }
+
     // montant arrondi (0,5 vers le haut) : intdiv(valeur * pourcentage + 50, 100)
     public static function appliquer(int $sousTotal, int $pourcentage): int
     {
