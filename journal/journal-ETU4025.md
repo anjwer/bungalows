@@ -17,14 +17,20 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 11h49 | 1 | Ajout du Controle de date (R1) | `d725d71`| reservation le 30 fevrier | test ok |
-| 2 | 18/12 11h57 | 1 | Ajout du controle de capacité (R3) et R4 | `f2feac5` | Ylang 2 adultes 1 enfant : refus | Effectif négatif accepté, corrigé|
-| 3 | 18/12 12h10 | 1 | Appel de la validation dans index | `bb123e3`| | |
-| 5 | 18/12 13h57 | 2 | Récupérer la saison et le coefficient correspondant pour une date donnée | `f85e4ca`| | |
-| 6 | 18/12 14h06 | 2 | Récupérer le coefficient week-end si une nuit est en week-end | `27df127`| | |
-| 7 | 18/12 14h22 | 2 | Calcul du prix d'une  nuit| `6a268dd`| | Fonction faite sans IA |
-| 8 | 18/12 15h18 | 2 | Calcul du devis et affichage des détails dans la page d'accueil| `37c78fb`| | |
+| 1 | 18/12 10h50 | Préparation | Initialisation des fichiers du projet | `68bd6ef` | — | Mise en place du squelette fourni |
+| 2 | 18/12 10h59 | Préparation | Ajout du `.gitignore` | `7675bde` | — | Configuration du dépôt |
+| 3 | 18/12 11h49 | 1 | Validation des dates (R1) | `d725d71` | Date invalide `2027-02-30` | Refus d'une date qui n'existe pas |
+| 4 | 18/12 11h57 | 1 | Validation de capacité et de durée (R3, R4) | `f2feac5` | Ylang, 2 adultes et 1 enfant : refus | Contrôle de l'effectif et de la durée |
+| 5 | 18/12 12h10 | 1 | Intégration de la validation dans `/devis` | `bb123e3` | — | La route appelle les contrôles de demande |
+| 6 | 18/12 12h13 | 1 | Mise à jour de l'avancement du niveau 1 | `4729fad` | — | Mise à jour du journal de bord |
+| 7 | 18/12 12h13 | 1 | Suite de la mise à jour de l'avancement | `6aa0596` | — | Complément au journal de bord |
+| 8 | 18/12 12h44 | 1 | Fusion des modèles du projet | `cdc4c74` | — | Intégration de la branche `feature/models` |
+| 9 | 18/12 13h56 | 2 | Calcul de la saison et de son coefficient | `f85e4ca` | — | Règles saisonnières par date |
+| 10 | 18/12 14h06 | 2 | Calcul du coefficient de week-end | `27df127` | — | Coefficient appliqué aux nuits de vendredi et samedi |
+| 11 | 18/12 14h22 | 2 | Calcul du prix d'une nuit | `6a268dd` | — | Fonction faite sans IA |
+| 12 | 18/12 15h18 | 2 | Calcul du sous-total et affichage du détail du devis | `37c78fb` | — | Ajout du calcul nuit par nuit |
+| 13 | 18/12 15h33 | 2 | Mise à jour du journal après le niveau 2 | `80dadf7` | — | Mise à jour du journal et du suivi des tâches |
+
 
 
 
