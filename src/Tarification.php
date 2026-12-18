@@ -5,7 +5,7 @@ namespace Bungalows;
 
 final class Tarification
 {
-    public static function coefficientSaisie(string $dateNuit): int
+    public static function coefficientSaison(string $dateNuit): int
     {
         $md = substr($dateNuit, 5); // "MM-DD"
 
@@ -38,9 +38,14 @@ final class Tarification
         return in_array($jourIso, [5, 6], true) ? 120 : 100;
     }
 
-    public static function validerDates(string $arrivee, string $depart, string $dateDuJour): array
+    public static function calculerPrixNuit(string $dateNuit, int $prixBase): int
     {
-
+        $coeffSaison = self::coefficientSaison($dateNuit);
+        $coeffWeekend = self::coefficientWeekend($dateNuit);
+        $numerateur = $prixBase * $coeffSaison * $coeffWeekend;
+        // arrondir à l'ariary le plus proche
+        return intdiv($numerateur + 5000, 10000);
     }
+
 
 }

@@ -22,6 +22,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 11h57 | 1 | Ajout du controle de capacité (R3) et R4 | `f2feac5` | Ylang 2 adultes 1 enfant : refus | Effectif négatif accepté, corrigé|
 | 3 | 18/12 12h10 | 1 | Appel de la validation dans index | `bb123e3`| | |
 | 5 | 18/12 13h57 | 2 | Récupérer la saison et le coefficient correspondant pour une date donnée | `f85e4ca`| | |
+| 6 | 18/12 14h06 | 2 | Récupérer le coefficient week-end si une nuit est en week-end | `27df127`| | |
+
 
 ## Relectures croisées
 
@@ -29,7 +31,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | da322b3 | Pas de remarques| |
+| 1 | `da322b3` | Pas de remarques| |
 | 2 | | | |
 | 3 | | | |
 
