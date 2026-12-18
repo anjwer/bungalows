@@ -13,7 +13,11 @@ use Bungalows\Remise;
 use Bungalows\Tarification;
 use Bungalows\Taxe;
 use Bungalows\ValidationDemande;
+<<<<<<< HEAD
+use Bungalows\Annulation;
+=======
 use Bungalows\Reservation;
+>>>>>>> origin/dev
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -197,5 +201,110 @@ Flight::route('POST /reserver', function () {
 });
 
 //   POST /annuler/@id    annule une réservation
+
+Flight::route('POST /annuler/@id', function (string $id) {
+    $dateAnnulation = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    $idReservation = filter_var($id, FILTER_VALIDATE_INT);
+    if ($idReservation === false || $idReservation < 1) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation inconnue.'],
+        ]);
+        return;
+    }
+
+    $stmt = $db->prepare(
+        'SELECT id, arrivee, depart, statut, net, verse
+         FROM reservation
+         WHERE id = ?'
+    );
+    $stmt->execute([$idReservation]);
+    $resa = $stmt->fetch();
+
+    if ($resa === false) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation inconnue.'],
+        ]);
+        return;
+    }
+
+    if ($resa['statut'] === 'ANNULEE') {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation déjà annulée.'],
+        ]);
+        return;
+    }
+
+    if (Dates::lire($dateAnnulation) === null) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Date d’annulation invalide (format attendu : AAAA-MM-JJ).'],
+        ]);
+        return;
+    }
+
+    if (Dates::lire($resa['arrivee']) === null || Dates::lire($resa['depart']) === null) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Les dates de la réservation sont invalides : annulation impossible.'],
+        ]);
+        return;
+    }
+
+    if ($dateAnnulation >= $resa['depart']) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Séjour terminé : annulation impossible.'],
+        ]);
+        return;
+    }
+
+    // R14 : seule la nuit de la date d'arrivée détermine la haute saison.
+    $arriveeHauteSaison = Tarification::coefficientSaison($resa['arrivee']) === 150;
+    $calc = Annulation::calculerAnnulation(
+        $resa['arrivee'],
+        $dateAnnulation,
+        (int) $resa['net'],
+        (int) $resa['verse'],
+        $arriveeHauteSaison
+    );
+
+    $upd = $db->prepare(
+        'UPDATE reservation
+         SET statut = :statut,
+             annulee_le = :annulee_le,
+             penalite = :penalite,
+             remboursement = :remboursement
+         WHERE id = :id AND statut = :statut_actuel'
+    );
+    $upd->execute([
+        ':statut' => 'ANNULEE',
+        ':annulee_le' => $dateAnnulation,
+        ':penalite' => $calc['penalite'],
+        ':remboursement' => $calc['remboursement'],
+        ':id' => $idReservation,
+        ':statut_actuel' => 'CONFIRMEE',
+    ]);
+
+    if ($upd->rowCount() !== 1) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'La réservation n’est plus confirmée et ne peut pas être annulée.'],
+        ]);
+        return;
+    }
+
+    page([
+        'message' => ['type' => 'ok', 'texte' => 'Réservation annulée.'],
+        'resultat' => [
+            'erreurs' => [],
+            'detail' => [],
+            'reservable' => false,
+            'lignes' => [
+                ['Taux de pénalité', $calc['taux'] . ' %'],
+                ['Pénalité', $calc['penalite']],
+                ['Remboursement', $calc['remboursement']],
+                ['Reste dû', $calc['reste_du']],
+            ],
+        ],
+    ]);
+});
 
 Flight::start();

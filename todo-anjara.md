@@ -113,10 +113,10 @@
 - [x] Séjour minimal : `2027-12-20` → `2027-12-23` (3 nuits) → **Accepté** (haute saison, 3 nuits).
 
 ### 2.6 Fin de niveau 2
-- [ ] Intégration complète avec la Personne B (R8 à R12) dans `POST /devis` (affichage nombre de nuits, sous-total, remise, net, taxe, total, acompte, détail nuit par nuit).
-- [ ] Relecture croisée du code de la Personne B.
-- [ ] Mise à jour des journaux (bord + IA).
-- [ ] Créer et pousser le tag `niveau-2`.
+- [x] Intégration complète avec la Personne B (R8 à R12) dans `POST /devis` (affichage nombre de nuits, sous-total, remise, net, taxe, total, acompte, détail nuit par nuit).
+- [x] Relecture croisée du code de la Personne B.
+- [x] Mise à jour des journaux (bord + IA).
+- [x] Créer et pousser le tag `niveau-2`.
 
 ---
 
@@ -126,25 +126,26 @@
 - [ ] Construire dans `NOTES.md` la **table de décision** de l'annulation : une ligne par palier pour hors haute saison et haute saison.
 
 ### 3.2 R13 & R14 — Calcul de la pénalité
-- [ ] Créer la classe métier d'annulation (ex. `src/Annulation.php`).
-- [ ] Calculer `$joursAvant = Dates::ecartJours($dateAnnulation, $arrivee)`.
-- [ ] Déterminer si la **nuit d'arrivée uniquement** est en haute saison (`estHauteSaison($arrivee)` — **R14**). Ne pas tester les autres nuits du séjour.
-- [ ] Appliquer les paliers (seuils doublés si arrivée haute saison) :
-  - [ ] Hors haute saison : `>= 14` → `0 %` | `7..13` → `30 %` | `2..6` → `70 %` | `<= 1` → `100 %`.
-  - [ ] Haute saison : `>= 28` → `0 %` | `14..27` → `30 %` | `4..13` → `70 %` | `<= 3` → `100 %`.
-- [ ] Calculer en arithmétique entière :
-  - [ ] `$penalite = intdiv($net * $taux + 50, 100);`
-  - [ ] `$remboursement = max(0, $verse - $penalite);`
-  - [ ] `$resteDu = max(0, $penalite - $verse);`
+- [x] Créer la classe métier d'annulation (ex. `src/Annulation.php`).
+- [x] Calculer `$joursAvant = Dates::ecartJours($dateAnnulation, $arrivee)`.
+- [x] Déterminer si la **nuit d'arrivée uniquement** est en haute saison avec `Tarification::coefficientSaison($arrivee) === 150` (**R14**). Ne pas tester les autres nuits du séjour.
+- [x] Appliquer les paliers (seuils doublés si arrivée haute saison) :
+  - [x] Hors haute saison : `>= 14` → `0 %` | `7..13` → `30 %` | `2..6` → `70 %` | `<= 1` → `100 %`.
+  - [x] Haute saison : `>= 28` → `0 %` | `14..27` → `30 %` | `4..13` → `70 %` | `<= 3` → `100 %`.
+- [x] Calculer en arithmétique entière :
+  - [x] `$penalite = intdiv($net * $taux + 50, 100);`
+  - [x] `$remboursement = max(0, $verse - $penalite);`
+  - [x] `$resteDu = max(0, $penalite - $verse);`
 
 ### 3.3 Route `POST /annuler/@id` et refus d'annulation
-- [ ] Récupérer la réservation par `id` (requête préparée).
-- [ ] Refuser dans les 3 cas suivants :
-  - [ ] Réservation inconnue.
-  - [ ] Réservation déjà `ANNULEE`.
-  - [ ] Date d'annulation égale ou postérieure au départ (`$dateAnnulation >= $depart`, séjour terminé).
-- [ ] Suppression **logique** uniquement (jamais de `DELETE`) :
-  - [ ] `UPDATE reservation SET statut = 'ANNULEE', penalite = ?, remboursement = ?, date_annulation = ? WHERE id = ?`
+- [x] Récupérer la réservation par `id` (requête préparée).
+- [x] Refuser dans les cas suivants :
+  - [x] Réservation inconnue.
+  - [x] Réservation déjà `ANNULEE`.
+  - [x] Date d'annulation égale ou postérieure au départ (`$dateAnnulation >= $depart`, séjour terminé).
+  - [x] Date d'annulation invalide.
+- [x] Suppression **logique** uniquement (jamais de `DELETE`) :
+  - [x] `UPDATE reservation SET statut = 'ANNULEE', penalite = ?, remboursement = ?, annulee_le = ? WHERE id = ?` (nom de colonne conforme à `schema.sql`)
   - [ ] Vérifier que la réservation annulée ne bloque plus la disponibilité (R2) et ne compte plus dans les séjours terminés (R9).
 
 ### 3.4 Jeux d'essai Niveau 3 (repartir d'une base neuve pour chaque essai)
