@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Disponibilite;
 use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -73,6 +74,7 @@ Flight::route('POST /devis', function () {
         return;
     }
 
+    // 1) Validation (R1, R3, R4) — code de Anjara
     $erreurs = ValidationDemande::verifier(
         $saisie['arrivee'],
         $saisie['depart'],
@@ -91,12 +93,29 @@ Flight::route('POST /devis', function () {
         return;
     }
 
+    // 2) Disponibilité (R2) — MON code (personne B)
+    //    On ne vérifie la dispo que si la demande est valide (procédure §2.4)
+    $dispo = new Disponibilite($db);
+    if (!$dispo->estDisponible($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
+        $erreurs[] = 'Bungalow occupé sur cette période.';
+    }
+
+    if ($erreurs !== []) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false],
+            'message' => ['type' => 'erreur', 'texte' => 'Demande refusée.'],
+        ]);
+        return;
+    }
+
     page([
         'saisie' => $saisie,
         'resultat' => ['erreurs' => [], 'lignes' => [], 'detail' => [], 'reservable' => true],
         'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
     ]);
 });
+
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
