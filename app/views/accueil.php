@@ -69,7 +69,18 @@ $s = $saisie;
   <?php if (!empty($resultat['lignes'])): ?>
     <table>
       <?php foreach ($resultat['lignes'] as [$libelle, $valeur]): ?>
-        <tr><td><?= $e($libelle) ?></td><td class="n"><?= is_int($valeur) ? $ar($valeur) : $e($valeur) ?></td></tr>
+        <tr>
+          <td><?= $e($libelle) ?></td>
+          <td class="n">
+            <?php if ($libelle === 'Nombre de nuits'): ?>
+              <?= $e($valeur) ?> nuit<?= (int) $valeur === 1 ? '' : 's' ?>
+            <?php elseif (is_int($valeur) || ctype_digit((string) $valeur)): ?>
+              <?= $ar($valeur) ?>
+            <?php else: ?>
+              <?= $e($valeur) ?>
+            <?php endif; ?>
+          </td>
+        </tr>
       <?php endforeach; ?>
     </table>
   <?php endif; ?>
@@ -77,7 +88,7 @@ $s = $saisie;
     <details><summary>Détail nuit par nuit</summary>
       <table>
         <?php foreach ($resultat['detail'] as [$nuit, $prix]): ?>
-          <tr><td><?= $e($nuit) ?></td><td class="n"><?= $ar($prix) ?></td></tr>
+          <tr><td><?= $e($nuit) ?></td><td class="n"><?= is_int($prix) || ctype_digit((string) $prix) ? $ar($prix) : $e($prix) ?></td></tr>
         <?php endforeach; ?>
       </table>
     </details>
