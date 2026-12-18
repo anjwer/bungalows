@@ -30,6 +30,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 11 | 18/12 14h22 | 2 | Calcul du prix d'une nuit | `6a268dd` | — | Fonction faite sans IA |
 | 12 | 18/12 15h18 | 2 | Calcul du sous-total et affichage du détail du devis | `37c78fb` | — | Ajout du calcul nuit par nuit |
 | 13 | 18/12 15h33 | 2 | Mise à jour du journal après le niveau 2 | `80dadf7` | — | Mise à jour du journal et du suivi des tâches |
+| 14 | 18/12 15h41 | 2 | Complément des commits manquants au journal | `57904ac` | — | Mise à jour du journal de bord |
+| 15 | 18/12 15h45 | 2 | Fusion de `dev` dans la branche de tarification | `2363f3d` | — | Intégration des règles de remise, taxe et acompte (R8 à R12) |
+| 16 | 18/12 15h48 | 2 | Fusion de la branche de tarification | `d64a73f` | — | Intégration de la tarification et des validations |
+| 17 | 18/12 15h59 | 2 | Nettoyage de `/devis` et distinction nuits/montants dans la vue | `a5d0a80` | — | Réutilisation des fonctions métier ; montants affichés avec séparateur de milliers |
 
 
 
@@ -41,7 +45,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `da322b3` | Pas de remarques| |
-| 2 | | | |
+| 2 | `0f61fc5` | Code répétitif dans index.php (conflits du merge) | `a5d0a80`|
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
@@ -49,5 +53,5 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | `a5d0a80`|
 | 3 | `niveau-3` | |
