@@ -18,8 +18,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 11h49 | 1 | Controle de date (R1) | `d725d71`| reservation le 30 fevrier | test ok |
-| 2 | 18/12 11h57 | 1 | Controle de capacité (R3) | `f2feac5` | Ylang 2 adultes 1 enfant : refus | |
+| 1 | 18/12 11h49 | 1 | Ajout du Controle de date (R1) | `d725d71`| reservation le 30 fevrier | test ok |
+| 2 | 18/12 11h57 | 1 | Ajout du controle de capacité (R3) et R4 | `f2feac5` | Ylang 2 adultes 1 enfant : refus | |
 | 3 | 18/12 12h10 | 1 | Appel de la validation dans index | `bb123e3`| | |
 
 ## Relectures croisées
