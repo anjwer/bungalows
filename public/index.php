@@ -12,8 +12,6 @@ use Bungalows\Remise;
 use Bungalows\Tarification;
 use Bungalows\Taxe;
 use Bungalows\ValidationDemande;
-use Bungalows\Tarification;
-
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -101,39 +99,16 @@ Flight::route('POST /devis', function () {
         return;
     }
 
-    // 2) Disponibilité (R2) — code de B
+    // 2) Disponibilité (R2) et séjour minimal (R7)
     $dispo = new Disponibilite($db);
     if (!$dispo->estDisponible($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
         $erreurs[] = 'Bungalow occupé sur cette période.';
     }
 
-    // r2 : séjour minimal 
-    $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
-    $minimum = ValidationDemande::sejourMinimum($saisie['arrivee'], $saisie['depart']);
-    if (count($nuits) < $minimum) {
-        $erreurs[] = "Séjour minimal non atteint ({$minimum} nuits minimum).";
-    }
-
-    $devis = Tarification::calculerSousTotal($saisie['arrivee'], $saisie['depart'], (int) $bungalow['prix_base']);
-    // 3) Séjour minimal (R7) — code de A (à venir : Saison/Tarification)
-    //    Pour l'instant, on peut le calculer avec Tarification::coefficientSaison
     $nbNuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
-    $minNuits = 1;
-    $hauteSaison = false;
-    foreach (Dates::nuits($saisie['arrivee'], $saisie['depart']) as $nuit) {
-        if (Tarification::coefficientSaison($nuit) === 150) {
-            $hauteSaison = true;
-        }
-        $md = substr($nuit, 5);
-        if ($md >= '12-24' || $md <= '01-01') {
-            $minNuits = max($minNuits, 5);
-        }
-    }
-    if ($hauteSaison) {
-        $minNuits = max($minNuits, 3);
-    }
-    if ($nbNuits < $minNuits) {
-        $erreurs[] = "Séjour trop court : minimum $minNuits nuits.";
+    $minimum = ValidationDemande::sejourMinimum($saisie['arrivee'], $saisie['depart']);
+    if ($nbNuits < $minimum) {
+        $erreurs[] = "Séjour minimal non atteint ({$minimum} nuits minimum).";
     }
 
     if ($erreurs !== []) {
@@ -145,9 +120,12 @@ Flight::route('POST /devis', function () {
         return;
     }
 
-    // 4) Devis — calcul complet
-    $prixBase = (int) $bungalow['prix_base'];
-    $calc = Tarification::calculerSousTotal($saisie['arrivee'], $saisie['depart'], $prixBase);
+    // 3) Calcul du devis
+    $calc = Tarification::calculerSousTotal(
+        $saisie['arrivee'],
+        $saisie['depart'],
+        (int) $bungalow['prix_base']
+    );
     $sousTotal = $calc['sous_total'];
     $detail = $calc['detail'];
 
@@ -155,6 +133,7 @@ Flight::route('POST /devis', function () {
     $pctLongue = Remise::pourcentageLongueDuree($nbNuits);
     $nbTermines = Remise::compterSejoursTermines($db, $saisie['email'], $jour);
     $pctFidelite = Remise::pourcentageFidelite($nbTermines);
+    $hauteSaison = Remise::sejourContientHauteSaison($saisie['arrivee'], $saisie['depart']);
     [$pctRemise, $typeRemise] = Remise::choisir($pctLongue, $pctFidelite, $hauteSaison);
     $remise = Remise::appliquer($sousTotal, $pctRemise);
     $net = $sousTotal - $remise;
@@ -164,7 +143,7 @@ Flight::route('POST /devis', function () {
     $total = $net + $taxe;
     $acompte = Acompte::calculer($net, $saisie['arrivee'], $jour);
 
-    // 5) Affichage
+    // 4) Affichage du devis
     $libelleRemise = match ($typeRemise) {
         'longue_duree' => "Remise longue durée ($pctRemise %)",
         'fidelite' => "Remise fidélité ($pctRemise %)",
