@@ -48,26 +48,10 @@ final class Remise
         return 0;
     }
 
-    // FONCTION TMP: à remplacer par l'appel à la classe Saison A.
-    public static function estHauteSaison(string $nuit): bool
-    {
-        $moisJour = substr($nuit, 5); // 'MM-JJ'
-
-        // 15 juillet → 15 septembre (bornes incluses)
-        if ($moisJour >= '07-15' && $moisJour <= '09-15') {
-            return true;
-        }
-        // 15 décembre → 5 janvier (à cheval sur deux années)
-        if ($moisJour >= '12-15' || $moisJour <= '01-05') {
-            return true;
-        }
-        return false;
-    }
-
     public static function sejourContientHauteSaison(string $arrivee, string $depart): bool
     {
         foreach (Dates::nuits($arrivee, $depart) as $nuit) {
-            if (self::estHauteSaison($nuit)) {
+            if (Tarification::coefficientSaison($nuit) === 150) {
                 return true;
             }
         }
