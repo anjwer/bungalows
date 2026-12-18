@@ -23,6 +23,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 2 | 18/12 12h30 | Assistant IA (chat) | Fusionner la route `POST /devis` de Anjara avec mon appel `Disponibilite` | Gardée, modifiée | Ajout du `use Bungalows\Disponibilite;`, ajout du bloc dispo après la validation, second `if ($erreurs)` pour le refus dispo | Les 15 jeux d'essai niveau 1 passent | `e3d0209` |
 | 3 | 18/12 13h00 | Assistant IA (chat) | Écrire la remise de longue durée (R8) avec arrondi entier | Gardée, modifiée | Ajout de la méthode `appliquer` séparée pour réutiliser l'arrondi en R9/R10, ajout des bornes 14 et 7 dans le bon ordre | `test-remise.php` : 6 cas sur 6 OK + jeux d'essai B et F | `f8734a8` |
 | 4 | 18/12 13h50 | Assistant IA (chat) | Générer le comptage SQL compterSejoursTermines() et test-fidelite.php | Gardée, modifiée |  | `test-fidelite.php` : 4+6+7 cas OK | `00c9669` |
+| 5 | 18/12 14h30 | Assistant IA (chat) | Coder l'acompte (R12) | Gardée, modifiée | Correction du seuil : `< 7` (pas `<= 7`) ; plafonnement `min($arrondiMillier, $net)` ; test du cas limite 7 jours | `test-acompte.php` : 10 cas OK + exemples du sujet | `70432cd` |
 
 ## Bilan personnel (trois à cinq lignes)
 
