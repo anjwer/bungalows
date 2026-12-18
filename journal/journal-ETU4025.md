@@ -34,6 +34,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 15 | 18/12 15h45 | 2 | Fusion de `dev` dans la branche de tarification | `2363f3d` | — | Intégration des règles de remise, taxe et acompte (R8 à R12) |
 | 16 | 18/12 15h48 | 2 | Fusion de la branche de tarification | `d64a73f` | — | Intégration de la tarification et des validations |
 | 17 | 18/12 15h59 | 2 | Nettoyage de `/devis` et distinction nuits/montants dans la vue | `a5d0a80` | — | Réutilisation des fonctions métier ; montants affichés avec séparateur de milliers |
+| 18 | 18/12 16h12 | 3 | Ajout de la table de décision des pénalités d'annulation | `69980cd` | — | Seuils documentés pour les annulations en et hors haute saison |
+| 19 | 18/12 16h20 | 3 | Calcul des pénalités, remboursements et reste dû | `ab6f096` | — | Création de `Annulation` et première intégration dans la route |
+| 20 | 18/12 16h33 | 3 | Raccordement et correction de la route d'annulation | `ce65b33` | — | Application de R13–R14 et enregistrement logique de l'annulation |
+| 21 | 18/12 16h45 | 3 | Fusion de `dev` dans `feature/annulation` | `2e67bc0` | — | Intégration des changements partagés sur la branche d'annulation |
 
 
 
