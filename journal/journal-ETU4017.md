@@ -35,7 +35,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `bb123e3` | Code de validation relu : `ValidationDemande::verifier` renvoie bien une liste de textes, `validerDates` court-circuite le reste si les dates sont invalides. Remarque : le message « La date de départ doit être strictement après la date de départ/arrivée » contient une coquille (« date de départ/arrivée »). | `e3d0209` |
-| 2 | | | |
+| 2 | `d64a73f` | Code de tarification relu : `coefficientSaison` couvre bien les 3 saisons avec bornes incluses (07-15→09-15, 12-15→01-05, 05-01→07-14, 09-16→11-30). Deux bugs corrigés avant branchement : (1) `coefficientWeekend` n'avait pas `static` → ajouté ; (2) dans `calculerSousTotal`, les arguments de `calculerPrixNuit($prixBase, $nuit)` étaient inversés → remis dans l'ordre `($nuit, $prixBase)`. `sejourMinimum` renvoie bien 5 si nuit entre 24/12 et 01/01, sinon 3 si haute saison, sinon 1. | `a5d0a80` |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
