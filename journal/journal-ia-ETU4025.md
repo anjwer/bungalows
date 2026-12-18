@@ -24,13 +24,15 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 4 | 15h00| Gemini | Calcul du devis et affichage dans `POST /devis`| modifiée | les syntaxes que j'ai adpaté au projet, les chemins et noms des fonctions, la signature de calculerSousTotal | Jeu d'essai niveau 2 | `37c78fb` |
 | 5 | 15h30–15h40 | ChatGPT Codex (GPT-6) | Diagnostic de l'erreur 500 dans les contrôles et la tarification | Modifiée | Déclaration statique du calcul du week-end ; validation de la date du jour et correction de messages | Syntaxe PHP et cas ciblés : tarifs, séjours minimums, date invalide et capacité ; résultats conformes | `d64a73f` |
 | 6 | 15h45–15h59 | ChatGPT Codex (GPT-6) | Suppression des calculs répétés dans `/devis` et distinction entre nombre de nuits et montants dans la vue | Modifiée | Réutilisation de `sejourMinimum`, `sejourContientHauteSaison` et `calculerSousTotal` ; affichage de « nuit(s) » et des montants formatés | Relecture du diff ; pas de test du rendu final | `a5d0a80` |
+| 7 | 16h20 | Gemini |Génération de la fonction qui calcule les pénalités et les remboursements en cas d'annulation | gardée | | relecture | `ab6f096` |
+| 8 | 16h28 | ChatGPT Codex (GPT-6) | Raccordement de la route d'annulation aux règles R13–R14 | Gardée et adaptée | Contrôle de la date, appel d'`Annulation::calculerAnnulation`, détection haute saison sur la nuit d'arrivée, mise à jour logique avec `annulee_le` | Relecture  |  |
 
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
 2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R6
 
 ## Déclaration
 
