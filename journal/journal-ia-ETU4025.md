@@ -19,9 +19,10 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | 11h42 | Gemini | Génération de la classe de validation de réservation en prenant en compte les contraintes posées | Gardée | Ajout de la calsse ValidationDemande | ylang 2 adultes 1 enfant | d725d71 |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 11h42 | Gemini | Génération de la classe de validation de réservation en prenant en compte les contraintes posées | Gardée | Ajout de la classe ValidationDemande | ylang 2 adultes 1 enfant | d725d71 |
+| 2 | 12h30 | Gemini | Fonction de validation demande dans index.php | gardée | | | bb123e3 |
+| 3 | 13h50 | Gemini | Syntaxe pour savoir dans quelle saison se trouve une date | gardée | | | |
+| 4 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 

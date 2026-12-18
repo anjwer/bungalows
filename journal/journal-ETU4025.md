@@ -21,6 +21,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 11h49 | 1 | Ajout du Controle de date (R1) | `d725d71`| reservation le 30 fevrier | test ok |
 | 2 | 18/12 11h57 | 1 | Ajout du controle de capacité (R3) et R4 | `f2feac5` | Ylang 2 adultes 1 enfant : refus | |
 | 3 | 18/12 12h10 | 1 | Appel de la validation dans index | `bb123e3`| | |
+| 4 | 18/12 12h10 | 1 | Appel de la validation dans index | `bb123e3`| | |
 
 ## Relectures croisées
 
@@ -28,7 +29,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | da322b3 | Pas de remarques| |
 | 2 | | | |
 | 3 | | | |
 

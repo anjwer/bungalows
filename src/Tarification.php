@@ -1,0 +1,33 @@
+<?php
+declare(strict_types=1);
+
+namespace Bungalows;
+
+final class Tarification
+{
+    public static function coefficientSaisie(string $dateNuit): int
+    {
+        $md = substr($dateNuit, 5); // "MM-DD"
+
+        // Haute saison (150 %) : 15/07–15/09 et 15/12–05/01
+        if (
+            ($md >= '07-15' && $md <= '09-15')
+            || $md >= '12-15'
+            || $md <= '01-05'
+        ) {
+            return 150;
+        }
+
+        // Moyenne saison (120 %) : 01/05–14/07 et 16/09–30/11
+        if (
+            ($md >= '05-01' && $md <= '07-14')
+            || ($md >= '09-16' && $md <= '11-30')
+        ) {
+            return 120;
+        }
+
+        // Basse saison (100 %) : 06/01–30/04 et 01/12–14/12
+        return 100;
+    }
+
+}
