@@ -113,10 +113,10 @@
 - [x] Séjour minimal : `2027-12-20` → `2027-12-23` (3 nuits) → **Accepté** (haute saison, 3 nuits).
 
 ### 2.6 Fin de niveau 2
-- [ ] Intégration complète avec la Personne B (R8 à R12) dans `POST /devis` (affichage nombre de nuits, sous-total, remise, net, taxe, total, acompte, détail nuit par nuit).
-- [ ] Relecture croisée du code de la Personne B.
-- [ ] Mise à jour des journaux (bord + IA).
-- [ ] Créer et pousser le tag `niveau-2`.
+- [x] Intégration complète avec la Personne B (R8 à R12) dans `POST /devis` (affichage nombre de nuits, sous-total, remise, net, taxe, total, acompte, détail nuit par nuit).
+- [x] Relecture croisée du code de la Personne B.
+- [x] Mise à jour des journaux (bord + IA).
+- [x] Créer et pousser le tag `niveau-2`.
 
 ---
 
@@ -126,7 +126,7 @@
 - [ ] Construire dans `NOTES.md` la **table de décision** de l'annulation : une ligne par palier pour hors haute saison et haute saison.
 
 ### 3.2 R13 & R14 — Calcul de la pénalité
-- [ ] Créer la classe métier d'annulation (ex. `src/Annulation.php`).
+- [x] Créer la classe métier d'annulation (ex. `src/Annulation.php`).
 - [ ] Calculer `$joursAvant = Dates::ecartJours($dateAnnulation, $arrivee)`.
 - [ ] Déterminer si la **nuit d'arrivée uniquement** est en haute saison (`estHauteSaison($arrivee)` — **R14**). Ne pas tester les autres nuits du séjour.
 - [ ] Appliquer les paliers (seuils doublés si arrivée haute saison) :
