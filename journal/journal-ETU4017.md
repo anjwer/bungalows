@@ -24,7 +24,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 14h00 | 2 | Remise de fidélité (R9) | `00c9669` | faly=5, rakoto=2, inconnu=0, email majuscules=5 ; pourcentage 6 cas OK ; haute saison 7 cas OK | `estHauteSaison` temporaire, à remplacer par la classe `Saison` de A |
 | 5 | 18/12 14h25 | 2 | Non-cumul des remises (R10) | `bef2d53` | 10 cas de `choisir` OK + 8 exemples du sujet (B, C, D, D2, E, F, G, H) OK | Méthode `appliquer` déjà en place pour le montant |
 | 6 | 18/12 14h30 | 2 | Taxe de séjour (R11) | `abe58ff` | 8 cas OK (dont 14 nuits → 28 000, 0 adulte → 0) + exemples A, B, D, D2, E, F, G, H | Enfants exonérés, plafond 7 nuits |
-| 7 | 18/12 19h00 | 2 | Acompte (R12) | `70432cd` | 10 cas OK (dont G : 3 jours avant → net entier ; seuil 7 jours) + exemples A, B, D, D2, E, F, G, H | Arrondi millier sup `intdiv(x + 999, 1000) * 1000`, plafonné au net |
+| 7 | 18/12 14h40 | 2 | Acompte (R12) | `70432cd` | 10 cas OK (dont G : 3 jours avant → net entier ; seuil 7 jours) + exemples A, B, D, D2, E, F, G, H | Arrondi millier sup `intdiv(x + 999, 1000) * 1000`, plafonné au net |
+| 8 | 18/12 15h20 | 2 | Branchement du devis complet dans `POST /devis` : sous-total (A), remises (B), taxe (B), total, acompte (B) | `8b00df9` | Exemples A à H du sujet OK ; séjour minimal 3 cas OK | Remplacement de `Remise::estHauteSaison` temporaire par `Tarification::coefficientSaison` ; correction de `Tarification` (static + ordre arguments) |
 
 ## Relectures croisées
 
