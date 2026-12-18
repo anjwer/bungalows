@@ -1,0 +1,40 @@
+# Journal de bord individuel
+
+**Nom et prénom :** RAZAFINDRAIBE Nampoina
+**Numéro étudiant :** ETU4017
+**Binôme avec :** RAMANIBOLA Anjara (ETU4025)
+
+## Mode d'emploi
+
+1. Copiez ce modèle sous le nom `journal-ETU` suivi de **votre** numéro, par exemple `journal/journal-ETU1234.md`. Chaque personne du binôme tient **son propre** journal : deux fichiers, aucun conflit à la fusion.
+2. Remplissez-le **au fil du travail**, une ligne par commit important (au moins un par tâche, et un par relecture croisée).
+3. Le hash s'obtient avec `git log --oneline` : recopiez les 7 premiers caractères du commit qui contient le travail décrit. Il n'est connu qu'après le commit : ajoutez-le au journal, puis validez le journal dans le commit suivant.
+4. Validez et poussez le fichier avec le reste (`git push`) : il fait partie du dépôt public.
+
+Messages de commit : une phrase courte en français, à l'infinitif ou au nom. Exemple : `Ajout du contrôle de capacité`.
+
+## Journal
+
+| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
+|---|---|---|---|---|---|---|
+| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
+| 1 | 18/12 14h30 | 1 | Disponibilité (R2) : classe `Disponibilite` + requête SQL de comptage des conflits (réservations CONFIRMEE + fermetures) | `aa7ff09` | Ylang 14→16 janv : refus occupé ; Ylang 16→18 janv : accepté ; Vanille 2→4 mars : refus fermeture ; Vanille 27 fév→1 mars : accepté | Requête avec paramètres liés, possibilité d'ignorer une réservation |
+| 2 | 18/12 15h00 | 1 | Fusion de la route `POST /devis` : appel de `ValidationDemande::verifier` (A) puis `Disponibilite::estDisponible` (B) | `e3d0209` | Les 15 jeux d'essai du niveau 1 passent | Route unique, dispo vérifiée seulement si la demande est valide |
+
+## Relectures croisées
+
+À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
+
+| Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
+|---|---|---|---|
+| 1 | `bb123e3` | Code de validation relu : `ValidationDemande::verifier` renvoie bien une liste de textes, `validerDates` court-circuite le reste si les dates sont invalides. Remarque : le message « La date de départ doit être strictement après la date de départ/arrivée » contient une coquille (« date de départ/arrivée »). | `e3d0209` |
+| 2 | | | |
+| 3 | | | |
+
+## Étiquettes de fin de niveau posées par moi
+
+| Niveau | Étiquette Git | Hash |
+|---|---|---|
+| 1 | `niveau-1` | |
+| 2 | `niveau-2` | |
+| 3 | `niveau-3` | |
