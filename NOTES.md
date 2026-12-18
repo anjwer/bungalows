@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** Anjara RAMANIBOLA (A) et Nampoina RAZAFINDRAIBE (B)
+**Groupe / classe :** P18 B
 
 ## Répartition du travail
 
