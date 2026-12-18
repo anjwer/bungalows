@@ -30,4 +30,17 @@ final class Tarification
         return 100;
     }
 
+    function coefficientWeekend(string $dateNuit): int
+    {
+        $jourIso = (int) Dates::lire($dateNuit)->format('N'); // 1..7
+
+        // weekend (5 et 6)= 120 sinon 100
+        return in_array($jourIso, [5, 6], true) ? 120 : 100;
+    }
+
+    public static function validerDates(string $arrivee, string $depart, string $dateDuJour): array
+    {
+
+    }
+
 }

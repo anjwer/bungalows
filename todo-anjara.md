@@ -80,17 +80,17 @@
 - [ ] Convenir ensemble des noms et signatures des méthodes (la Personne B a besoin du prix des nuits et de savoir si au moins une nuit est en haute saison pour R9).
 
 ### 2.2 R5 — Saison (par nuit)
-- [ ] Créer une classe dédiée dans `src/` (`src/Tarification.php`).
-- [ ] Implémenter `coefficientSaison(string $dateNuit): int` (bornes **incluses**, basée sur mois-jour `MM-JJ`) :
-  - [ ] **Haute (150)** : du `07-15` au `09-15`, et du `12-15` au `01-05` (attention au chevauchement de fin/début d'année).
-  - [ ] **Moyenne (120)** : du `05-01` au `07-14`, et du `09-16` au `11-30`.
-  - [ ] **Basse (100)** : le reste (`01-06` au `04-30`, `12-01` au `12-14`).
+- [x] Créer une classe dédiée dans `src/` (`src/Tarification.php`).
+- [x] Implémenter `coefficientSaison(string $dateNuit): int` (bornes **incluses**, basée sur mois-jour `MM-JJ`) :
+  - [x] **Haute (150)** : du `07-15` au `09-15`, et du `12-15` au `01-05` (attention au chevauchement de fin/début d'année).
+  - [x] **Moyenne (120)** : du `05-01` au `07-14`, et du `09-16` au `11-30`.
+  - [x] **Basse (100)** : le reste (`01-06` au `04-30`, `12-01` au `12-14`).
 - [ ] Implémenter un utilitaire `estHauteSaison(string $dateNuit): bool` (`coefficientSaison($nuit) === 150`) réutilisable par R7, R9 et R14.
 
 ### 2.3 R6 — Week-end et prix d'une nuit
-- [ ] Identifier les nuits du **vendredi** (`N = 5`) et du **samedi** (`N = 6`) via `Dates::lire($nuit)->format('N')`.
-- [ ] Coefficient week-end : `120` si vendredi/samedi, sinon `100`.
-- [ ] Calculer le prix d'une nuit **en entiers uniquement** (arrondi 0,5 vers le haut) :
+- [x] Identifier les nuits du **vendredi** (`N = 5`) et du **samedi** (`N = 6`) via `Dates::lire($nuit)->format('N')`.
+- [x] Coefficient week-end : `120` si vendredi/samedi, sinon `100`.
+- [x] Calculer le prix d'une nuit **en entiers uniquement** (arrondi 0,5 vers le haut) :
   ```php
   $numerateur = $prixBase * $coeffSaison * $coeffWeekend;
   $prixNuit = intdiv($numerateur + 5000, 10000);

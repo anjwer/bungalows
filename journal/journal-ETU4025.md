@@ -19,9 +19,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 11h49 | 1 | Ajout du Controle de date (R1) | `d725d71`| reservation le 30 fevrier | test ok |
-| 2 | 18/12 11h57 | 1 | Ajout du controle de capacité (R3) et R4 | `f2feac5` | Ylang 2 adultes 1 enfant : refus | |
+| 2 | 18/12 11h57 | 1 | Ajout du controle de capacité (R3) et R4 | `f2feac5` | Ylang 2 adultes 1 enfant : refus | Effectif négatif accepté, corrigé|
 | 3 | 18/12 12h10 | 1 | Appel de la validation dans index | `bb123e3`| | |
-| 4 | 18/12 12h10 | 1 | Appel de la validation dans index | `bb123e3`| | |
+| 5 | 18/12 13h57 | 2 | Récupérer la saison et le coefficient correspondant pour une date donnée | `f85e4ca`| | |
 
 ## Relectures croisées
 
