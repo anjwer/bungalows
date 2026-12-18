@@ -21,6 +21,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 14h30 | 1 | Disponibilité (R2) : classe `Disponibilite` + requête SQL de comptage des conflits (réservations CONFIRMEE + fermetures) | `aa7ff09` | Ylang 14→16 janv : refus occupé ; Ylang 16→18 janv : accepté ; Vanille 2→4 mars : refus fermeture ; Vanille 27 fév→1 mars : accepté | Requête avec paramètres liés, possibilité d'ignorer une réservation |
 | 2 | 18/12 15h00 | 1 | Fusion de la route `POST /devis` : appel de `ValidationDemande::verifier` (A) puis `Disponibilite::estDisponible` (B) | `e3d0209` | Les 15 jeux d'essai du niveau 1 passent | Route unique, dispo vérifiée seulement si la demande est valide |
 | 3 | 18/12 13h47 | 2 | Remise de longue durée (R8) : classe `Remise` avec `pourcentageLongueDuree` et `appliquer` | `f8734a8` | 6 cas de pourcentage (1, 6, 7, 13, 14, 20 nuits) + jeu d'essai B (1 332 000 → 133 200) et F (3 700 000 → 555 000) | Arrondi entier avec `intdiv(valeur * pct + 50, 100)` |
+| 4 | 18/12 14h00 | 2 | Remise de fidélité (R9) : comptage des séjours terminés en base, pourcentage 5/8 %, vérification haute saison | `00c9669` | faly=5, rakoto=2, inconnu=0, email majuscules=5 ; pourcentage 6 cas OK ; haute saison 7 cas OK | `estHauteSaison` temporaire, à remplacer par la classe `Saison` de A |
 
 
 ## Relectures croisées
