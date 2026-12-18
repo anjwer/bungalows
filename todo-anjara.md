@@ -95,22 +95,22 @@
   $numerateur = $prixBase * $coeffSaison * $coeffWeekend;
   $prixNuit = intdiv($numerateur + 5000, 10000);
   ```
-- [ ] Implémenter `detailNuits(string $arrivee, string $depart, int $prixBase): array` utilisant `Dates::nuits($arrivee, $depart)` pour fournir le détail nuit par nuit (`[date, prix]`) et le sous-total.
+
 
 ### 2.4 R7 — Séjour minimal
 - [x] Calculer la durée minimale requise sur **toutes** les nuits du séjour (règle la plus forte prioritaire) :
   - [x] **5 nuits** si au moins une nuit tombe entre le `12-24` et le `01-01` inclus.
   - [x] Sinon **3 nuits** si au moins une nuit est de haute saison (`150`).
   - [x] Sinon **1 nuit**.
-- [ ] **Règle d'affichage (section 2.4)** : R7 (et R2) ne sont contrôlés que si la demande (R1, R3, R4) est valide. Les refus R7 et R2 peuvent s'afficher ensemble.
+
 
 ### 2.5 Jeux d'essai Niveau 2 (Vanille, base `180 000 Ar`)
-- [ ] Prix nuit : jeudi `2027-02-04` → **180 000 Ar** (basse, semaine).
-- [ ] Prix nuit : vendredi `2027-02-05` → **216 000 Ar** (basse, week-end).
-- [ ] Prix nuit : vendredi `2027-07-16` → **324 000 Ar** (haute, week-end).
-- [ ] Séjour minimal : `2027-12-24` → `2027-12-27` (3 nuits) → **Refus** (5 nuits minimum).
-- [ ] Séjour minimal : `2027-07-14` → `2027-07-16` (2 nuits, nuit du 15 haute saison) → **Refus** (3 nuits minimum).
-- [ ] Séjour minimal : `2027-12-20` → `2027-12-23` (3 nuits) → **Accepté** (haute saison, 3 nuits).
+- [x] Prix nuit : jeudi `2027-02-04` → **180 000 Ar** (basse, semaine).
+- [x] Prix nuit : vendredi `2027-02-05` → **216 000 Ar** (basse, week-end).
+- [x] Prix nuit : vendredi `2027-07-16` → **324 000 Ar** (haute, week-end).
+- [x] Séjour minimal : `2027-12-24` → `2027-12-27` (3 nuits) → **Refus** (5 nuits minimum).
+- [x] Séjour minimal : `2027-07-14` → `2027-07-16` (2 nuits, nuit du 15 haute saison) → **Refus** (3 nuits minimum).
+- [x] Séjour minimal : `2027-12-20` → `2027-12-23` (3 nuits) → **Accepté** (haute saison, 3 nuits).
 
 ### 2.6 Fin de niveau 2
 - [ ] Intégration complète avec la Personne B (R8 à R12) dans `POST /devis` (affichage nombre de nuits, sous-total, remise, net, taxe, total, acompte, détail nuit par nuit).

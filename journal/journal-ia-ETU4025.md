@@ -22,7 +22,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 11h42 | Gemini | Génération de la classe de validation de réservation en prenant en compte les contraintes posées | Gardée | Ajout de la classe ValidationDemande | ylang 2 adultes 1 enfant | `d725d71` |
 | 2 | 12h30 | Gemini | Fonction de validation demande dans index.php | gardée | | relecture | `bb123e3` |
 | 3 | 13h50 | Gemini | Syntaxe pour savoir dans quelle saison se trouve une date | gardée | | relecture | `f85e4ca` |
-| 4 | | | | | | | |
+| 4 | 15h00| Gemini | Calcul du devis et affichage dans `POST /devis`| modifiée | les syntaxes que j'ai adpaté au projet, les chemins et noms des fonctions, la signature de calculerSousTotal | Jeu d'essai niveau 2 | `37c78fb` |
+
 
 ## Bilan personnel (trois à cinq lignes)
 
