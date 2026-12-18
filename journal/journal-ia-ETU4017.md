@@ -24,7 +24,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 3 | 18/12 13h00 | Assistant IA (chat) | Écrire la remise de longue durée (R8) avec arrondi entier | Gardée, modifiée | Ajout de la méthode `appliquer` séparée pour réutiliser l'arrondi en R9/R10, ajout des bornes 14 et 7 dans le bon ordre | `test-remise.php` : 6 cas sur 6 OK + jeux d'essai B et F | `f8734a8` |
 | 4 | 18/12 13h50 | Assistant IA (chat) | Générer le comptage SQL compterSejoursTermines() et test-fidelite.php | Gardée, modifiée |  | `test-fidelite.php` : 4+6+7 cas OK | `00c9669` |
 | 5 | 18/12 14h30 | Assistant IA (chat) | Coder l'acompte (R12) | Gardée, modifiée | Correction du seuil : `< 7` (pas `<= 7`) ; plafonnement `min($arrondiMillier, $net)` ; test du cas limite 7 jours | `test-acompte.php` : 10 cas OK + exemples du sujet | `70432cd` |
-| 8 | 18/12 14h50 | Assistant IA (chat) | Brancher le devis complet dans `POST /devis` | Gardée, modifiée | Correction de `Tarification` (static, ordre des args) ; remplacement de `estHauteSaison` temporaire ; ajout du séjour minimal | Exemples A à H OK ; séjour minimal 3 cas OK | `8b00df9` |
+| 6 | 18/12 14h50 | Assistant IA (chat) | Brancher le devis complet dans `POST /devis` | Gardée, modifiée | Correction de `Tarification` (static, ordre des args) ; remplacement de `estHauteSaison` temporaire ; ajout du séjour minimal | Exemples A à H OK ; séjour minimal 3 cas OK | `8b00df9` |
+| 7 | 18/12 16h00 | Assistant IA (chat) | Coder la réservation sûre (R15) + `concurrence.php` | Gardée, modifiée | Ajout du flag `$enTransaction` pour `ROLLBACK` propre ; `BEGIN IMMEDIATE` avant la vérif dispo ; script `concurrence.php` avec 2 connexions | `concurrence.php` : partie (a) double réservation, partie (b) seconde refusée ; test navigateur 2 réservations successives | `da2ecae` |
 
 ## Bilan personnel (trois à cinq lignes)
 
