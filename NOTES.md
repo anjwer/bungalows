@@ -46,6 +46,17 @@ chevauchement car le jour du départ n'est pas une nuit).
 arrive le 16 à midi. Le bungalow est libre la nuit du 16. Refuser
 l'arrivée le jour d'un départ ferait perdre une nuit de location.
 
+**Question 3:** différence « non cumulable » (R10) vs « non applicable » (R9).
+Exemple C : les deux remises existent (longue durée 10 %, fidélité 8 %),
+mais R10 dit qu'elles ne se cumulent pas => on garde la plus forte
+(longue durée). Exemple E : la fidélité n'existe pas du tout car une
+nuit est en haute saison (R9 l'interdit) => seule la longue durée
+pourrait s'appliquer, mais 5 nuits < 7 donc aucune remise.
+
+**Question 4 :** pourquoi taxe = 28 000 pour 14 nuits (F).
+La taxe ne s'applique que sur les 7 premières nuits :
+2 000 × 2 adultes × 7 = 28 000, pas 2 000 × 2 × 14 = 56 000.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
