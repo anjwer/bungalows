@@ -29,8 +29,22 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
-2. 
+| Période 1          | Période 2        | Chevauchement ?              |
+|--------------------|------------------|------------------------------|
+| 10 → 14 janvier    | 14 → 16 janvier  | Non (départ = arrivée)       |
+| 10 → 14 janvier    | 13 → 15 janvier  | Oui (nuit du 13)             |
+| 10 → 20 janvier    | 12 → 13 janvier  | Oui (nuit du 12)             |
+| 10 → 12 janvier    | 10 → 12 janvier  | Oui (nuits 10 et 11)         |
+
+1. Condition unique : existant.arrivee < nouvelle.depart
+AND existant.depart > nouvelle.arrivee
+(deux segments se chevauchent si le début de l'un est strictement
+avant la fin de l'autre, et vice versa ; bornes égales = pas de
+chevauchement car le jour du départ n'est pas une nuit).
+
+2. Exemple réel : un client quitte le bungalow le 16 au matin, un autre
+arrive le 16 à midi. Le bungalow est libre la nuit du 16. Refuser
+l'arrivée le jour d'un départ ferait perdre une nuit de location.
 
 ## Bogue le plus instructif
 
