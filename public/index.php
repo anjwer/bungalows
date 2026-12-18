@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
@@ -12,7 +13,11 @@ use Bungalows\Remise;
 use Bungalows\Tarification;
 use Bungalows\Taxe;
 use Bungalows\ValidationDemande;
+<<<<<<< HEAD
 use Bungalows\Annulation;
+=======
+use Bungalows\Reservation;
+>>>>>>> origin/dev
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -58,7 +63,7 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-Flight::route('GET /', fn () => page());
+Flight::route('GET /', fn() => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
@@ -172,6 +177,29 @@ Flight::route('POST /devis', function () {
 });
 
 //   POST /reserver       enregistre la réservation
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    $reservation = new \Bungalows\Reservation($db);
+    $resultat = $reservation->reserver($saisie, $jour);
+
+    if (!$resultat['ok']) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => ['erreurs' => $resultat['erreurs'], 'lignes' => [], 'detail' => [], 'reservable' => false],
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation refusée.'],
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => $saisie,
+        'message' => ['type' => 'ok', 'texte' => 'Réservation enregistrée (n° ' . $resultat['id'] . ').'],
+    ]);
+});
+
 //   POST /annuler/@id    annule une réservation
 
 Flight::route('POST /annuler/@id', function (string $id) {
