@@ -4,8 +4,13 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\Acompte;
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\Remise;
+use Bungalows\Tarification;
+use Bungalows\Taxe;
 use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -62,11 +67,12 @@ Flight::route('POST /devis', function () {
     $jour = jourDuFormulaire();
     $db = Base::ouvrir();
 
-    $stmt = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    // Récupérer le bungalow (capacité + prix_base)
+    $stmt = $db->prepare('SELECT id, nom, capacite, prix_base FROM bungalow WHERE id = ?');
     $stmt->execute([$saisie['id_bungalow']]);
-    $capacite = $stmt->fetchColumn();
+    $bungalow = $stmt->fetch();
 
-    if ($capacite === false) {
+    if ($bungalow === false) {
         page([
             'saisie' => $saisie,
             'message' => ['type' => 'erreur', 'texte' => 'Bungalow inexistant.'],
@@ -81,7 +87,7 @@ Flight::route('POST /devis', function () {
         $jour,
         $saisie['adultes'],
         $saisie['enfants'],
-        (int) $capacite
+        (int) $bungalow['capacite']
     );
 
     if ($erreurs !== []) {
@@ -93,11 +99,31 @@ Flight::route('POST /devis', function () {
         return;
     }
 
-    // 2) Disponibilité (R2) — MON code (personne B)
-    //    On ne vérifie la dispo que si la demande est valide (procédure §2.4)
+    // 2) Disponibilité (R2) — code de B
     $dispo = new Disponibilite($db);
     if (!$dispo->estDisponible($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
         $erreurs[] = 'Bungalow occupé sur cette période.';
+    }
+
+    // 3) Séjour minimal (R7) — code de A (à venir : Saison/Tarification)
+    //    Pour l'instant, on peut le calculer avec Tarification::coefficientSaison
+    $nbNuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+    $minNuits = 1;
+    $hauteSaison = false;
+    foreach (Dates::nuits($saisie['arrivee'], $saisie['depart']) as $nuit) {
+        if (Tarification::coefficientSaison($nuit) === 150) {
+            $hauteSaison = true;
+        }
+        $md = substr($nuit, 5);
+        if ($md >= '12-24' || $md <= '01-01') {
+            $minNuits = max($minNuits, 5);
+        }
+    }
+    if ($hauteSaison) {
+        $minNuits = max($minNuits, 3);
+    }
+    if ($nbNuits < $minNuits) {
+        $erreurs[] = "Séjour trop court : minimum $minNuits nuits.";
     }
 
     if ($erreurs !== []) {
@@ -109,10 +135,49 @@ Flight::route('POST /devis', function () {
         return;
     }
 
+    // 4) Devis — calcul complet
+    $prixBase = (int) $bungalow['prix_base'];
+    $calc = Tarification::calculerSousTotal($saisie['arrivee'], $saisie['depart'], $prixBase);
+    $sousTotal = $calc['sous_total'];
+    $detail = $calc['detail'];
+
+    // Remises
+    $pctLongue = Remise::pourcentageLongueDuree($nbNuits);
+    $nbTermines = Remise::compterSejoursTermines($db, $saisie['email'], $jour);
+    $pctFidelite = Remise::pourcentageFidelite($nbTermines);
+    [$pctRemise, $typeRemise] = Remise::choisir($pctLongue, $pctFidelite, $hauteSaison);
+    $remise = Remise::appliquer($sousTotal, $pctRemise);
+    $net = $sousTotal - $remise;
+
+    // Taxe + total + acompte
+    $taxe = Taxe::calculer($saisie['adultes'], $nbNuits);
+    $total = $net + $taxe;
+    $acompte = Acompte::calculer($net, $saisie['arrivee'], $jour);
+
+    // 5) Affichage
+    $libelleRemise = match ($typeRemise) {
+        'longue_duree' => "Remise longue durée ($pctRemise %)",
+        'fidelite' => "Remise fidélité ($pctRemise %)",
+        default => 'Aucune remise',
+    };
+
     page([
         'saisie' => $saisie,
-        'resultat' => ['erreurs' => [], 'lignes' => [], 'detail' => [], 'reservable' => true],
-        'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [
+                ['Nombre de nuits', $nbNuits],
+                ['Sous-total', $sousTotal],
+                [$libelleRemise, $remise],
+                ['Net', $net],
+                ['Taxe de séjour', $taxe],
+                ['Total', $total],
+                ['Acompte', $acompte],
+            ],
+            'detail' => $detail,
+            'reservable' => true,
+        ],
+        'message' => ['type' => 'ok', 'texte' => 'Devis calculé.'],
     ]);
 });
 
