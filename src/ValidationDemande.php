@@ -22,8 +22,11 @@ final class ValidationDemande
         }
 
         $erreurs = [];
+        if ($adultes < 0 || $enfants  < 0 ) {
+            $erreurs[] = 'La capacité ne peut pas être négative.';
+        }
 
-        if ($adultes < 1) {
+        if ($adultes < 1 ) {
             $erreurs[] = 'Au moins un adulte est requis.';
         }
 
