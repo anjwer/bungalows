@@ -98,10 +98,10 @@
 - [ ] Implémenter `detailNuits(string $arrivee, string $depart, int $prixBase): array` utilisant `Dates::nuits($arrivee, $depart)` pour fournir le détail nuit par nuit (`[date, prix]`) et le sous-total.
 
 ### 2.4 R7 — Séjour minimal
-- [ ] Calculer la durée minimale requise sur **toutes** les nuits du séjour (règle la plus forte prioritaire) :
-  - [ ] **5 nuits** si au moins une nuit tombe entre le `12-24` et le `01-01` inclus.
-  - [ ] Sinon **3 nuits** si au moins une nuit est de haute saison (`150`).
-  - [ ] Sinon **1 nuit**.
+- [x] Calculer la durée minimale requise sur **toutes** les nuits du séjour (règle la plus forte prioritaire) :
+  - [x] **5 nuits** si au moins une nuit tombe entre le `12-24` et le `01-01` inclus.
+  - [x] Sinon **3 nuits** si au moins une nuit est de haute saison (`150`).
+  - [x] Sinon **1 nuit**.
 - [ ] **Règle d'affichage (section 2.4)** : R7 (et R2) ne sont contrôlés que si la demande (R1, R3, R4) est valide. Les refus R7 et R2 peuvent s'afficher ensemble.
 
 ### 2.5 Jeux d'essai Niveau 2 (Vanille, base `180 000 Ar`)

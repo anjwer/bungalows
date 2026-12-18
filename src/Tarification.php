@@ -30,7 +30,7 @@ final class Tarification
         return 100;
     }
 
-    function coefficientWeekend(string $dateNuit): int
+    public static function coefficientWeekend(string $dateNuit): int
     {
         $jourIso = (int) Dates::lire($dateNuit)->format('N'); // 1..7
 
@@ -47,5 +47,25 @@ final class Tarification
         return intdiv($numerateur + 5000, 10000);
     }
 
+    /**
+     * @return array{nuits: int, sous_total: int, detail: list<array{0: string, 1: int}>}
+     */
+    public static function calculerSousTotal(string $arrivee, string $depart, int $prixBase): array
+    {
+        $detail = [];
+        $total = 0;
+
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $prix = self::calculerPrixNuit($nuit, $prixBase);
+            $detail[] = [$nuit, $prix];
+            $total += $prix;
+        }
+
+        return [
+            'nuits' => count($detail),
+            'sous_total' => $total,
+            'detail' => $detail,
+        ];
+    }
 
 }

@@ -5,8 +5,11 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\Disponibilite;
 use Bungalows\ValidationDemande;
+use Bungalows\Tarification;
+
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -62,11 +65,11 @@ Flight::route('POST /devis', function () {
     $jour = jourDuFormulaire();
     $db = Base::ouvrir();
 
-    $stmt = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    $stmt = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = ?');
     $stmt->execute([$saisie['id_bungalow']]);
-    $capacite = $stmt->fetchColumn();
+    $bungalow = $stmt->fetch();
 
-    if ($capacite === false) {
+    if ($bungalow === false) {
         page([
             'saisie' => $saisie,
             'message' => ['type' => 'erreur', 'texte' => 'Bungalow inexistant.'],
@@ -81,7 +84,7 @@ Flight::route('POST /devis', function () {
         $jour,
         $saisie['adultes'],
         $saisie['enfants'],
-        (int) $capacite
+        (int) $bungalow['capacite']
     );
 
     if ($erreurs !== []) {
@@ -100,6 +103,15 @@ Flight::route('POST /devis', function () {
         $erreurs[] = 'Bungalow occupé sur cette période.';
     }
 
+    // r2 : séjour minimal 
+    $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
+    $minimum = ValidationDemande::sejourMinimum($saisie['arrivee'], $saisie['depart']);
+    if (count($nuits) < $minimum) {
+        $erreurs[] = "Séjour minimal non atteint ({$minimum} nuits minimum).";
+    }
+
+    $devis = Tarification::calculerSousTotal($saisie['arrivee'], $saisie['depart'], (int) $bungalow['prix_base']);
+
     if ($erreurs !== []) {
         page([
             'saisie' => $saisie,
@@ -111,8 +123,16 @@ Flight::route('POST /devis', function () {
 
     page([
         'saisie' => $saisie,
-        'resultat' => ['erreurs' => [], 'lignes' => [], 'detail' => [], 'reservable' => true],
-        'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
+        'message' => ['type' => 'ok', 'texte' => 'Sous-total calculé.'],
+        'resultat' => [
+            'erreurs' => [],
+            'detail' => $devis['detail'],
+            'reservable' => true,
+            'lignes' => [
+                ['Nombre de nuits', (string) $devis['nuits']],
+                ['Sous-total', $devis['sous_total']],
+            ],
+        ],
     ]);
 });
 

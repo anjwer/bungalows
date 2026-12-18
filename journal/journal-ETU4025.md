@@ -23,6 +23,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12 12h10 | 1 | Appel de la validation dans index | `bb123e3`| | |
 | 5 | 18/12 13h57 | 2 | Récupérer la saison et le coefficient correspondant pour une date donnée | `f85e4ca`| | |
 | 6 | 18/12 14h06 | 2 | Récupérer le coefficient week-end si une nuit est en week-end | `27df127`| | |
+| 7 | 18/12 14h22 | 2 | Calcul du prix d'une  nuit| `6a268dd`| | |
 
 
 ## Relectures croisées
