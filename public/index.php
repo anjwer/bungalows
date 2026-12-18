@@ -12,6 +12,8 @@ use Bungalows\Remise;
 use Bungalows\Tarification;
 use Bungalows\Taxe;
 use Bungalows\ValidationDemande;
+use Bungalows\Tarification;
+
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -105,6 +107,14 @@ Flight::route('POST /devis', function () {
         $erreurs[] = 'Bungalow occupé sur cette période.';
     }
 
+    // r2 : séjour minimal 
+    $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
+    $minimum = ValidationDemande::sejourMinimum($saisie['arrivee'], $saisie['depart']);
+    if (count($nuits) < $minimum) {
+        $erreurs[] = "Séjour minimal non atteint ({$minimum} nuits minimum).";
+    }
+
+    $devis = Tarification::calculerSousTotal($saisie['arrivee'], $saisie['depart'], (int) $bungalow['prix_base']);
     // 3) Séjour minimal (R7) — code de A (à venir : Saison/Tarification)
     //    Pour l'instant, on peut le calculer avec Tarification::coefficientSaison
     $nbNuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);

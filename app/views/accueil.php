@@ -77,7 +77,7 @@ $s = $saisie;
     <details><summary>Détail nuit par nuit</summary>
       <table>
         <?php foreach ($resultat['detail'] as [$nuit, $prix]): ?>
-          <tr><td><?= $e($nuit) ?></td><td class="n"><?= $ar($prix) ?></td></tr>
+          <tr><td><?= $e($nuit) ?></td><td class="n"><?= is_int($prix) || ctype_digit((string) $prix) ? $ar($prix) : $e($prix) ?></td></tr>
         <?php endforeach; ?>
       </table>
     </details>

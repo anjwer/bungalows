@@ -23,7 +23,7 @@ final class ValidationDemande
 
         $erreurs = [];
         if ($adultes < 0 || $enfants  < 0 ) {
-            $erreurs[] = 'La capacité ne peut pas être négative.';
+            $erreurs[] = 'Le nombre d’adultes et d’enfants ne peut pas être négatif.';
         }
 
         if ($adultes < 1 ) {
@@ -51,6 +51,7 @@ final class ValidationDemande
     {
         $dArrivee = Dates::lire($arrivee);
         $dDepart  = Dates::lire($depart);
+        $dJour = Dates::lire($dateDuJour);
 
         $erreurs = [];
         if ($dArrivee === null) {
@@ -58,6 +59,9 @@ final class ValidationDemande
         }
         if ($dDepart === null) {
             $erreurs[] = 'La date de départ est invalide (format attendu : AAAA-MM-JJ).';
+        }
+        if ($dJour === null) {
+            $erreurs[] = 'La date du jour est invalide (format attendu : AAAA-MM-JJ).';
         }
         if ($erreurs !== []) {
             return $erreurs;
@@ -68,9 +72,25 @@ final class ValidationDemande
             $erreurs[] = "La date d'arrivée ne peut pas être dans le passé.";
         }
         if ($depart <= $arrivee) {
-            $erreurs[] = 'La date de départ doit être strictement après la date de départ/arrivée.';
+            $erreurs[] = 'La date de départ doit être strictement après la date d’arrivée.';
         }
 
         return $erreurs;
+    }
+
+    public static function sejourMinimum(string $arrivee, string $depart): int
+    {
+        $minimum = 1;
+
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $md = substr($nuit, 5);
+            if ($md >= '12-24' || $md <= '01-01') {
+                return 5;
+            }
+            if (Tarification::coefficientSaison($nuit) === 150) {
+                $minimum = 3;
+            }
+        }
+        return $minimum;
     }
 }
